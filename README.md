@@ -38,7 +38,31 @@ pip install -r requirements.txt
 ```
 
 **3. Chuẩn bị Dữ liệu & Trọng số (QUAN TRỌNG):**
-* **Dữ liệu KITTI:** Tải bộ dữ liệu KITTI 3D Object Detection và giải nén vào thư mục `data/kitti/`. 
+* **Dữ liệu KITTI (KITTI 3D Object Detection Benchmark):**
+  * **Cách 1 (Tự động - Khuyên dùng):** Chạy script tải và tự giải nén trực tiếp từ máy chủ KITTI:
+    ```bash
+    python download_kitti.py
+    ```
+  * **Cách 2 (Thủ công):** Truy cập [KITTI 3D Object Detection Benchmark](https://www.cvlibs.net/datasets/kitti/eval_object.php?obj_benchmark=3d) hoặc tải trực tiếp các file:
+    * [Left color images (12 GB)](https://s3.eu-central-1.amazonaws.com/avg-kitti/data_object_image_2.zip)
+    * [Training labels (5 MB)](https://s3.eu-central-1.amazonaws.com/avg-kitti/data_object_label_2.zip)
+    * [Camera calibration (16 MB)](https://s3.eu-central-1.amazonaws.com/avg-kitti/data_object_calib.zip)
+    
+    Giải nén toàn bộ vào thư mục `data/kitti/` sao cho cấu trúc như sau:
+    ```
+    data/kitti/
+    ├── training/
+    │   ├── image_2/     # Ảnh màu camera 2 (.png)
+    │   ├── label_2/     # Nhãn Bounding Box (.txt)
+    │   └── calib/       # Ma trận hiệu chuẩn (.txt)
+    └── testing/
+        ├── image_2/
+        └── calib/
+    ```
+  * Sau khi có dữ liệu, chạy script phân chia tập train/val dùng chung:
+    ```bash
+    python global_data_split.py
+    ``` 
 * **Trọng số (Weights):** Do giới hạn dung lượng của GitHub, các file trọng số `.pth` / `.pt` / `.pkl` đã được chặn bởi `.gitignore`. Vui lòng tải các file Checkpoint từ [[Link Drive Checkpoints](https://drive.google.com/drive/folders/14u2SjceVLnOPQzuYY2k1_6poR58-ZIrD?usp=drive_link)] và đặt vào thư mục `checkpoints/`.
 
 > 💡 **CHẠY THỬ NHANH (QUICK START):**
