@@ -62,13 +62,21 @@ pip install -r requirements.txt
   * Sau khi có dữ liệu, chạy script phân chia tập train/val dùng chung:
     ```bash
     python global_data_split.py
-    ``` 
+    ```
+
+* **Dữ liệu Video Demo Raw (KITTI Raw Sequence - 437 MB):**
+  * Dùng cho việc test demo offline và ước lượng cảnh báo va chạm trên chuỗi video thực tế.
+  * Tải tự động bằng script:
+    ```bash
+    python download_kitti.py --demo
+    ```
+  * Hoặc tải trực tiếp: [KITTI Raw 2011_09_26_drive_0001_sync (437 MB)](https://s3.eu-central-1.amazonaws.com/avg-kitti/raw_data/2011_09_26_drive_0001/2011_09_26_drive_0001_sync.zip) và giải nén vào thư mục `data/kitti_raw/`. 
 * **Trọng số (Weights):** Do giới hạn dung lượng của GitHub, các file trọng số `.pth` / `.pt` / `.pkl` đã được chặn bởi `.gitignore`. Vui lòng tải các file Checkpoint từ [[Link Drive Checkpoints](https://drive.google.com/drive/folders/14u2SjceVLnOPQzuYY2k1_6poR58-ZIrD?usp=drive_link)] và đặt vào thư mục `checkpoints/`.
 
 > 💡 **CHẠY THỬ NHANH (QUICK START):**
 > Nếu bạn chỉ muốn chạy thử Demo ngay lập tức mà không cần tốn thời gian tải bộ dữ liệu KITTI khổng lồ hay tự huấn luyện lại mô hình, hãy làm theo 2 bước sau:
 > 1. Tải toàn bộ file **Trọng số (Checkpoints)** tốt nhất của nhóm tại đây: [[Link Drive Checkpoints](https://drive.google.com/drive/folders/14u2SjceVLnOPQzuYY2k1_6poR58-ZIrD?usp=drive_link)] -> Giải nén vào thư mục `checkpoints/`.
-> 2. Tải các **Video Demo mẫu** tại đây: [[Link Drive Video](https://drive.google.com/drive/folders/1CGqjy2Ghpw4ulalYIWmvCgy6Opx5AZT9?usp=drive_link)] -> Đặt vào thư mục `src/demo/demo_video/vid/`.
+> 2. Tải các **Video Demo mẫu**: Chạy lệnh `python download_kitti.py --demo` (hoặc tải từ [[Link Drive Video](https://drive.google.com/drive/folders/1CGqjy2Ghpw4ulalYIWmvCgy6Opx5AZT9?usp=drive_link)]) -> Đặt vào thư mục `src/demo/demo_video/vid/`.
 > 
 > Sau đó, bạn có thể bỏ qua bước Train và nhảy thẳng xuống phần **Hướng dẫn Sử dụng** bên dưới để trải nghiệm thuật toán!
 
